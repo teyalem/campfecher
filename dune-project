@@ -19,7 +19,10 @@
  (name campfetcher)
  (synopsis "Bandcamp lyrics fetcher")
  (description "Bandcamp lyrics fetcher")
- (depends ocaml)
+ (depends
+   ocaml
+   cohttp-lwt-unix
+   lambdasoup)
  (tags
   ("lyrics" "bandcamp")))
 
