@@ -48,7 +48,9 @@ let filename_of artist title =
     artist ^ " - " ^ title ^ extension
 
 let save_lyrics artist title lyrics =
-  let file = open_out (filename_of artist title) in
+  let filename = filename_of artist title in
+  eprintf "saving lyrics as %s\n" filename;
+  let file = open_out filename in
   output_string file lyrics;
   close_out file
 
@@ -64,8 +66,7 @@ let () =
   get_tracks body
   |> iter (fun track ->
       let { num; title; has_lyrics } = get_track_info track in
-      eprintf "Track Number: %d Title: %s\n" num title;
+      eprintf "found %d - %s\n" num title;
       if has_lyrics then begin
-        eprintf "saving lyrics\n";
         save_lyrics artist title (get_lyrics body num)
       end)
