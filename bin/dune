@@ -1,0 +1,4 @@
+(executable
+ (public_name campfetcher)
+ (name main)
+ (libraries str cohttp-lwt-unix lambdasoup campfetcher))
